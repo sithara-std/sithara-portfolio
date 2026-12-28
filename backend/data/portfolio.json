@@ -1,0 +1,224 @@
+{
+  "profile": {
+    "brandName": "SITHARA",
+    "firstName": "Sithara",
+    "lastName": "Sewwandi",
+    "fullName": "B.S. Sithara Sewwandi",
+    "role": "UI/UX & Mobile App Developer",
+    "badge": "SEUSL · BICT",
+    "availability": "Open for Opportunities",
+    "location": "Gokarella, Kurunegala, Sri Lanka",
+    "university": "South Eastern University of Sri Lanka",
+    "degree": "BICT (Hons) — Software Technology",
+    "bio": "BICT (Hons) undergraduate at South Eastern University of Sri Lanka, crafting fluid mobile experiences, human-centered interfaces, and edge-AI products.",
+    "collaborationNote": "Currently engineering production mobile & web platforms at Zentryx Innovation while advancing final-year assistive AI research at SEUSL.",
+    "aboutIntro": "Combining UI/UX craft with full-stack mobile engineering to build accessible, high-performance digital products from Sri Lanka for global users.",
+    "email": "bssitharasewwandi.00@gmail.com",
+    "cvUrl": "/cv/Sithara-Sewwandi-CV.pdf",
+    "stats": [
+      { "value": 10, "suffix": "+", "label": "Mobile & Web Builds" },
+      { "value": 192, "suffix": "", "label": "Motion Frames Synced" },
+      { "value": 5, "suffix": "+", "label": "Cloud & AI Certs" }
+    ]
+  },
+  "services": [
+    {
+      "index": "01",
+      "title": "Mobile App Engineering",
+      "subtitle": "Flutter · Dart · Offline-First",
+      "description": "High-frame-rate cross-platform apps engineered for real-world devices, BLoC/Provider state, local SQLite/Hive persistence, and on-device TFLite AI."
+    },
+    {
+      "index": "02",
+      "title": "UI/UX & Design Systems",
+      "subtitle": "Figma · Material 3 · Bento UI",
+      "description": "Minimalist, dark-first interfaces, scalable token libraries, interactive prototypes, and accessible human-centered flows that convert and delight."
+    },
+    {
+      "index": "03",
+      "title": "Full-Stack Web & Cloud",
+      "subtitle": "Node.js · Next.js · Supabase",
+      "description": "Modern web platforms, REST APIs, SEO-ready storefronts, and cloud deployments backed by Supabase, Firebase, Azure, and Vercel."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "seesay",
+      "badge": "Final-Year R&D · SEUSL",
+      "title": "SeeSay — Context-Aware AAC App",
+      "shortDesc": "Offline-first Flutter communication app for non-verbal children with ASD. Powered by dual on-device TFLite vision models, a 5-factor context-frequency ranking engine, bilingual English/Sinhala TTS, and caregiver insights.",
+      "summary": "An offline-first Flutter Augmentative and Alternative Communication (AAC) application designed for non-verbal children with Autism Spectrum Disorder (ASD), positioned at the intersection of edge AI, neurodiversity-centered HCI, and assistive technology.",
+      "categories": ["mobile", "uiux"],
+      "tags": ["Flutter · TFLite", "Assistive AI"],
+      "year": "2026–2027",
+      "featured": true,
+      "theme": "seesay",
+      "highlights": [
+        "Dual on-device TFLite vision pipeline (custom 38-class home/classroom model + YOLOv8n COCO fallback) running on background isolates with temporal stabilization.",
+        "5-factor Context-Frequency Ranking Algorithm combining object match, environment, time slot, exponential recency decay, and usage frequency.",
+        "Bilingual English/Sinhala offline speech synthesis, Calm Corner breathing tools, sensory Drawing UX, Show & Tell loop, and First–Then caregiver bridge.",
+        "Offline sqflite telemetry with anonymized evaluation exports and Caregiver Insights dashboard."
+      ],
+      "stack": ["Flutter", "Dart", "TFLite", "YOLOv8n", "sqflite", "flutter_tts", "Express/TS"],
+      "coverImageUrl": null,
+      "gallery": [],
+      "githubUrl": null,
+      "liveUrl": null
+    },
+    {
+      "slug": "marketplace-app",
+      "badge": "Confidential · Company Project",
+      "title": "Classifieds Marketplace App",
+      "role": "My Role: Mobile UI/UX & Performance Contributor",
+      "shortDesc": "Contributed to a commercial cross-platform marketplace application during my internship—focusing on lightweight Material 3 mobile UI screens, performance optimization for entry-level devices, local favorites state, and UI bug fixing.",
+      "categories": ["mobile", "web", "uiux"],
+      "tags": ["Flutter", "Material 3", "Next.js", "TypeScript"],
+      "year": "2026",
+      "featured": false,
+      "confidential": true,
+      "theme": "zappsell",
+      "stack": ["Flutter", "Material 3", "Next.js", "TypeScript"],
+      "liveUrl": null
+    },
+    {
+      "slug": "school-transport-platform",
+      "badge": "Confidential · Company Project",
+      "title": "School Transport Management System",
+      "role": "My Role: Flutter UI/UX & State Management Contributor",
+      "shortDesc": "Contributed to a company-owned school transport and fleet management platform—building responsive mobile UI screens, payroll and payment tracking interfaces, state management, and cross-device QA fixes.",
+      "categories": ["mobile", "web"],
+      "tags": ["Flutter", "Provider", "TypeScript", "MySQL"],
+      "year": "2026",
+      "featured": false,
+      "confidential": true,
+      "theme": "bell2home",
+      "stack": ["Flutter", "Provider", "Vite", "TypeScript", "MySQL"],
+      "liveUrl": null
+    },
+    {
+      "slug": "kusumsiri",
+      "badge": "Live Storefront",
+      "title": "Kusumsiri Naturals",
+      "shortDesc": "Eco-commerce storefront with dual-mode QR code sales logging, multi-image product galleries, direct WhatsApp ordering flow, and SEO indexing on Vercel.",
+      "summary": "A minimalist Next.js and Supabase digital storefront for a Sri Lankan coconut husk processing and coir business supplying bulk factory loads and retail gardening packs.",
+      "categories": ["web", "uiux"],
+      "tags": ["Next.js", "Supabase"],
+      "year": "2026",
+      "featured": false,
+      "theme": "kusumsiri",
+      "highlights": [
+        "Single-QR dual-mode workflow: customers open the public catalog while /admin scans record +1 sales in Supabase with cooldown protection.",
+        "Multi-image product gallery cards, direct WhatsApp ordering flow, and real-time sales summary logging.",
+        "Configured Google Search Console sitemap generation and Google Business Profile visibility."
+      ],
+      "stack": ["Next.js", "Supabase", "Vercel", "SEO", "Tailwind CSS"],
+      "coverImageUrl": null,
+      "gallery": [],
+      "githubUrl": null,
+      "liveUrl": "https://kusumsiri-naturals.vercel.app"
+    },
+    {
+      "slug": "obsidianpro",
+      "badge": "Design Systems",
+      "title": "ObsidianPro & AuraUX",
+      "shortDesc": "Dark-themed bento UI templates, component libraries, and mobile product design systems crafted for Figma Community, Gumroad, and independent client brands.",
+      "summary": "A collection of clean, dark-themed bento UI templates, Figma component libraries, and mobile product design systems crafted for Figma Community, Gumroad, and independent digital branding.",
+      "categories": ["uiux"],
+      "tags": ["Figma", "UI Kits"],
+      "year": "2025–2026",
+      "featured": false,
+      "theme": "ui",
+      "highlights": [
+        "Focused on minimalist dark surfaces, crisp typographic hierarchy, responsive spacing tokens, and accessible contrast.",
+        "Created modular component kits for SaaS dashboards, mobile onboarding flows, and editorial portfolios."
+      ],
+      "stack": ["Figma", "Design Tokens", "Auto Layout", "Prototyping", "Bento Grid"],
+      "coverImageUrl": null,
+      "gallery": [],
+      "githubUrl": null,
+      "liveUrl": null
+    },
+    {
+      "slug": "iotai",
+      "badge": "AI & IoT Systems",
+      "title": "VerifyMe AI & Smart Pill Dispenser",
+      "shortDesc": "Two applied engineering milestones: an AI document authentication workflow powered by Azure AI Document Intelligence, and an IoT medication reminder system combining ESP32 firmware with real-time cloud telemetry.",
+      "summary": "End-to-end engineering builds exploring cloud AI document verification and embedded IoT healthcare automation.",
+      "categories": ["mobile", "web", "iot"],
+      "tags": ["Azure AI", "ESP32 · MQTT"],
+      "year": "2026",
+      "featured": true,
+      "theme": "iot",
+      "highlights": [
+        "VerifyMe: Automated document authentication workflow integrating Azure AI Document Intelligence and cloud storage.",
+        "Smart Pill Dispenser: ESP32/Arduino firmware with MQTT messaging for timely medication reminders and status monitoring."
+      ],
+      "stack": ["Azure AI", "ESP32", "Arduino C++", "MQTT", "Mobile UI"],
+      "coverImageUrl": null,
+      "gallery": [],
+      "githubUrl": null,
+      "liveUrl": null
+    }
+  ],
+  "education": {
+    "period": "2020/2021 Batch",
+    "institution": "South Eastern University of Sri Lanka",
+    "degree": "BICT (Hons) — Software Technology",
+    "details": "Focusing on Mobile Application Development, Human-Computer Interaction (HCI), Edge AI / TinyML, and Cloud Architecture. Leading final-year R&D on SeeSay, an offline-first assistive communication platform."
+  },
+  "experience": [
+    {
+      "role": "Mobile App Developer Intern",
+      "period": "2026 – Present",
+      "company": "Zentryx Innovation",
+      "summary": "Contributing to confidential production Flutter mobile and web applications across marketplace, school transport, booking, education, and POS domains (UI/UX implementation, state management, and QA)."
+    },
+    {
+      "role": "Student Startup Founder",
+      "period": "2026",
+      "company": "Microsoft Imagine Cup 2027",
+      "summary": "Registered founder advancing accessible AI product innovation."
+    },
+    {
+      "role": "Banking Trainee",
+      "period": "2021 – 2022",
+      "company": "People's Bank",
+      "summary": "Built strong operational discipline, customer communication, and financial workflow understanding."
+    }
+  ],
+  "certificates": [
+    "Microsoft Learn · Cloud & AI Engineer",
+    "AWS Academy · Cloud Foundations",
+    "AWS AI & ML Scholars Challenge",
+    "IT Guru Global · Mobile App Dev",
+    "Cisco Networking Certification"
+  ],
+  "skills": [
+    {
+      "index": "01",
+      "category": "Mobile & Edge AI",
+      "items": ["Flutter", "Dart", "BLoC", "Provider", "React Native", "TFLite", "YOLOv8n", "sqflite", "flutter_tts", "ESP32 / MQTT"]
+    },
+    {
+      "index": "02",
+      "category": "UI/UX & Motion",
+      "items": ["Figma", "Design Systems", "Material 3", "Prototyping", "Bento Layouts", "Micro-interactions", "Accessible HCI", "Canva"]
+    },
+    {
+      "index": "03",
+      "category": "Web & Backend",
+      "items": ["Node.js", "Express.js", "Tailwind CSS", "Next.js", "React", "TypeScript", "Vite", "ASP.NET Core", "Prisma ORM"]
+    },
+    {
+      "index": "04",
+      "category": "Cloud & Databases",
+      "items": ["Supabase", "Firebase", "PostgreSQL", "MySQL", "SQLite", "SQL Server", "Microsoft Azure", "AWS", "Docker", "Git"]
+    }
+  ],
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/sithara-std" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/sithara-s-697a84254/" },
+    { "label": "Figma", "url": "https://www.figma.com/files/team/1444283221856829813/recents-and-sharing/recently-viewed?fuid=1444283217834950513" },
+    { "label": "Youtube", "url": "https://www.youtube.com/@tutogenixStudio" }
+  ]
+}

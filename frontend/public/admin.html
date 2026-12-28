@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Sithara Portfolio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+  <link rel="stylesheet" href="/css/output.css" />
+  <style>
+    body, a, button, input, textarea, select { cursor: auto !important; }
+  </style>
+</head>
+<body class="bg-obsidian text-[#f5f7fa] min-h-screen">
+  <!-- Ambient Glows -->
+  <div class="fixed -top-24 -left-24 w-96 h-96 rounded-full bg-magenta blur-[140px] opacity-15 pointer-events-none"></div>
+  <div class="fixed bottom-0 -right-24 w-96 h-96 rounded-full bg-cobalt blur-[140px] opacity-15 pointer-events-none"></div>
+
+  <!-- =========================================================
+       LOGIN SCREEN (SUPABASE AUTH)
+       ========================================================= -->
+  <section id="loginView" class="relative z-10 min-h-screen flex items-center justify-center p-5">
+    <div class="w-full max-w-md rounded-[28px] bg-[#0e1019]/85 border border-white/15 backdrop-blur-xl p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <a href="/" class="font-display text-lg font-bold tracking-[0.14em]">
+          SITHARA<span class="text-magenta">.</span>
+        </a>
+        <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-pinkglow">Admin Portal</span>
+      </div>
+
+      <h1 class="font-display text-2xl font-bold mb-1.5">Sign in to Dashboard</h1>
+      <p class="text-sm text-[#9aa4b8] mb-6">Manage your projects, CV PDF, skills, experience, and inbox powered by Supabase.</p>
+
+      <div id="setupNotice" class="hidden mb-5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs text-amber-200 leading-relaxed">
+        <strong>Supabase not connected yet:</strong> Copy <code class="text-white">.env.example</code> to <code class="text-white">.env</code>, add your Supabase URL &amp; keys, run <code class="text-white">backend/supabase/schema.sql</code> in Supabase SQL Editor, and run <code class="text-white">npm run seed:supabase</code>.
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider text-[#9aa4b8] mb-1.5">Admin Email</label>
+          <input id="loginEmail" type="email" required placeholder="bssitharasewwandi.00@gmail.com" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-pinkglow" />
+        </div>
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider text-[#9aa4b8] mb-1.5">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-pinkglow" />
+        </div>
+        <button id="loginSubmit" type="submit" class="w-full py-3.5 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta via-purple-600 to-cobalt hover:opacity-95 transition-opacity">
+          Sign In
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <a href="/" class="font-mono text-xs text-[#9aa4b8] hover:text-white transition-colors">← Back to Public Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AUTHENTICATED ADMIN DASHBOARD
+       ========================================================= -->
+  <div id="dashboardView" class="hidden relative z-10 min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#06070c]/85 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-display font-bold tracking-[0.14em]">SITHARA<span class="text-magenta">.</span></span>
+          <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">Supabase Live</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="adminEmailLabel" class="hidden sm:inline font-mono text-xs text-[#9aa4b8]"></span>
+          <a href="/" target="_blank" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 hover:border-white/25">View Site ↗</a>
+          <button id="logoutBtn" type="button" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 hover:bg-rose-500/25">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-5 py-8">
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 mb-8 border-b border-white/10 pb-4">
+        <button class="admin-tab px-4 py-2 rounded-full text-sm bg-white/15 text-white font-medium" data-tab="projects">Projects</button>
+        <button class="admin-tab px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white" data-tab="profile">Profile &amp; CV</button>
+        <button class="admin-tab px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white" data-tab="skills">Skills</button>
+        <button class="admin-tab px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white" data-tab="experience">Experience &amp; Certs</button>
+        <button class="admin-tab px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white" data-tab="socials">Social Links</button>
+        <button class="admin-tab px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white" data-tab="inbox">Inbox</button>
+      </div>
+
+      <!-- TAB 1: PROJECTS -->
+      <section class="tab-panel" data-panel="projects">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Project List -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-display text-lg font-semibold">All Projects</h2>
+              <button id="newProjectBtn" type="button" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-gradient-to-r from-magenta to-cobalt text-white">+ New Project</button>
+            </div>
+            <div id="adminProjectsList" class="space-y-3"></div>
+          </div>
+
+          <!-- Project Editor -->
+          <form id="projectForm" class="lg:col-span-7 rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="projectFormHeading" class="font-display text-lg font-semibold">Add / Edit Project</h3>
+              <span class="font-mono text-[11px] text-[#647087]">Auto-syncs to Supabase</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Title *</label>
+                <input name="title" required class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Slug (auto if blank)</label>
+                <input name="slug" placeholder="seesay" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Badge</label>
+                <input name="badge" placeholder="Final-Year R&D · SEUSL" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Year</label>
+                <input name="year" placeholder="2026" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">My Role (optional, great for confidential company work)</label>
+              <input name="role" placeholder="My Role: Mobile UI/UX & Frontend Contributor" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Card Description *</label>
+              <textarea name="shortDesc" rows="2" required class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Full Summary (Modal)</label>
+              <textarea name="summary" rows="2" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Categories (mobile, uiux, web, iot)</label>
+                <input name="categories" placeholder="mobile, uiux" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Tags (comma separated)</label>
+                <input name="tags" placeholder="Flutter, TFLite" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Tech Stack (comma separated)</label>
+                <input name="stack" placeholder="Flutter, Dart, Supabase" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Sort Order</label>
+                <input name="sortOrder" type="number" value="0" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Key Highlights (one per line)</label>
+              <textarea name="highlights" rows="3" placeholder="Built offline-first vision pipeline&#10;Designed bilingual UI" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">GitHub URL</label>
+                <input name="githubUrl" type="url" placeholder="https://github.com/..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Live Demo URL</label>
+                <input name="liveUrl" type="url" placeholder="https://..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <!-- Supabase Storage Image Uploads -->
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="font-mono text-[11px] uppercase text-pinkglow">Cover Image (Supabase Storage)</label>
+                <input id="coverFileInput" type="file" accept="image/*" class="text-xs text-[#9aa4b8]" />
+              </div>
+              <input name="coverImageUrl" placeholder="Uploaded cover image URL appears here..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2 text-xs" />
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                <label class="font-mono text-[11px] uppercase text-pinkglow">Add Gallery Screenshots (Select Multiple)</label>
+                <input id="galleryFileInput" type="file" accept="image/*" multiple class="text-xs text-[#9aa4b8]" />
+              </div>
+              <textarea name="gallery" rows="3" placeholder="One image URL per line (or select multiple images above)..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2 text-xs"></textarea>
+              <div id="galleryPreviewGrid" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2.5 pt-1"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-6 pt-1">
+              <label class="inline-flex items-center gap-2 text-sm text-white/90">
+                <input type="checkbox" name="featured" class="accent-magenta w-4 h-4" />
+                Featured (Wide Card)
+              </label>
+              <label class="inline-flex items-center gap-2 text-sm text-white/90">
+                <input type="checkbox" name="confidential" class="accent-magenta w-4 h-4" />
+                Confidential (Hide Modal &amp; Show Company Property)
+              </label>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="submit" class="px-6 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta to-cobalt">Save / Publish Project</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROFILE & CV UPLOAD -->
+      <section class="tab-panel hidden" data-panel="profile">
+        <form id="profileForm" class="max-w-3xl rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 md:p-8 space-y-5">
+          <h2 class="font-display text-xl font-semibold">Profile, Education &amp; Resume PDF</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">First Name</label>
+              <input name="firstName" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Last Name</label>
+              <input name="lastName" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Full Name</label>
+              <input name="fullName" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Headline Role</label>
+              <input name="role" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Contact Email</label>
+              <input name="email" type="email" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Location</label>
+              <input name="location" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Hero Bio</label>
+            <textarea name="bio" rows="3" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">University</label>
+              <input name="university" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Degree</label>
+              <input name="degree" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Batch / Period</label>
+              <input name="educationPeriod" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-[#9aa4b8] mb-1">Education Details</label>
+            <textarea name="educationDetails" rows="2" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+
+          <!-- CV PDF Upload Box -->
+          <div class="rounded-2xl bg-white/[0.03] border border-pinkglow/30 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-semibold">Upload New CV (PDF)</h3>
+                <p class="text-xs text-[#9aa4b8]">Uploads directly to Supabase Storage (<code class="text-white">resumes</code> bucket) and updates the live CV button.</p>
+              </div>
+              <input id="cvFileInput" type="file" accept="application/pdf" class="text-xs text-[#9aa4b8]" />
+            </div>
+            <input name="cvUrl" placeholder="https://.../resumes/Sithara-CV.pdf" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-3.5 py-2 text-xs" />
+          </div>
+
+          <button type="submit" class="px-6 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta to-cobalt">Save Profile &amp; CV</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: SKILLS -->
+      <section class="tab-panel hidden" data-panel="skills">
+        <div class="max-w-3xl rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 md:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-semibold">Technical Skills</h2>
+            <button id="addSkillRowBtn" type="button" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">+ Add Category</button>
+          </div>
+          <div id="skillsEditor" class="space-y-3"></div>
+          <button id="saveSkillsBtn" type="button" class="px-6 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta to-cobalt">Save Skills</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: EXPERIENCE & CERTS -->
+      <section class="tab-panel hidden" data-panel="experience">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-semibold">Experience</h2>
+              <button id="addExpRowBtn" type="button" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">+ Add Role</button>
+            </div>
+            <div id="expEditor" class="space-y-4"></div>
+            <button id="saveExpBtn" type="button" class="px-6 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta to-cobalt">Save Experience</button>
+          </div>
+
+          <div class="rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 space-y-4">
+            <h2 class="font-display text-xl font-semibold">Certificates (one per line)</h2>
+            <textarea id="certsTextarea" rows="8" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm"></textarea>
+            <button id="saveCertsBtn" type="button" class="px-6 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta to-cobalt">Save Certificates</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SOCIAL LINKS -->
+      <section class="tab-panel hidden" data-panel="socials">
+        <div class="max-w-2xl rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 md:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-semibold">Social Links</h2>
+            <button id="addSocialRowBtn" type="button" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">+ Add Link</button>
+          </div>
+          <div id="socialsEditor" class="space-y-3"></div>
+          <button id="saveSocialsBtn" type="button" class="px-6 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta to-cobalt">Save Social Links</button>
+        </div>
+      </section>
+
+      <!-- TAB 6: INBOX -->
+      <section class="tab-panel hidden" data-panel="inbox">
+        <div class="max-w-4xl rounded-[24px] bg-[#0e1019]/80 border border-white/10 p-6 md:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="font-display text-xl font-semibold">Contact Form Messages</h2>
+            <button id="refreshInboxBtn" type="button" class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">Refresh</button>
+          </div>
+          <div id="inboxList" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 z-[2500] px-5 py-3 rounded-full bg-[#0f121c]/95 border border-pinkglow font-mono text-xs text-white" role="status"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

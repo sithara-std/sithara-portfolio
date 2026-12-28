@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of B.S. Sithara Sewwandi — UI/UX & Mobile App Developer pursuing BICT (Hons) at South Eastern University of Sri Lanka (SEUSL)." />
+  <meta name="theme-color" content="#030305" />
+  <title>Sithara Sewwandi — UI/UX &amp; Mobile App Developer</title>
+
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+
+  <link rel="stylesheet" href="/css/output.css" />
+</head>
+<body class="bg-obsidian text-[#f5f7fa] min-h-screen">
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Line -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] w-0 z-[1200] bg-gradient-to-r from-magenta via-pinkglow to-cobalt shadow-[0_0_12px_rgba(236,42,134,0.6)] transition-[width] duration-75 ease-linear" aria-hidden="true"></div>
+
+  <!-- Film Grain Overlay -->
+  <div class="noise-overlay fixed inset-0 pointer-events-none z-[2] opacity-[0.035]" aria-hidden="true"></div>
+
+  <!-- Ambient Rim Glows matching portrait magenta & cobalt lighting -->
+  <div class="fixed -top-[12vw] -left-[14vw] w-[48vw] h-[48vw] rounded-full bg-magenta blur-[135px] opacity-[0.16] pointer-events-none z-0" aria-hidden="true"></div>
+  <div class="fixed top-[10vh] -right-[16vw] w-[48vw] h-[48vw] rounded-full bg-cobalt blur-[135px] opacity-[0.16] pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader fixed inset-0 z-[2000] grid place-items-center bg-obsidian" role="status" aria-live="polite">
+    <div class="w-[min(320px,82vw)] text-center">
+      <div class="font-display text-2xl font-bold tracking-[0.18em] mb-4">
+        SITHARA<span class="text-magenta">.</span>
+      </div>
+      <div class="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+        <div id="preloaderFill" class="h-full w-0 bg-gradient-to-r from-magenta to-cobalt transition-[width] duration-200"></div>
+      </div>
+      <div class="flex justify-between mt-2.5 font-mono text-[11px] text-[#9aa4b8] uppercase tracking-[0.08em]">
+        <span>Loading experience</span>
+        <span id="preloaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header id="navbar" class="nav fixed top-4 left-0 right-0 z-[1000] flex justify-center px-5 pointer-events-none">
+    <div class="nav-shell pointer-events-auto w-full max-w-[1220px] flex items-center justify-between py-2.5 pl-5 pr-4 rounded-full border border-white/10 bg-[#06070c]/60 backdrop-blur-xl transition-all duration-300">
+      <a href="#top" class="magnetic font-display text-[15px] font-bold tracking-[0.14em]" aria-label="Home">
+        <span id="navBrand">SITHARA</span><span class="text-magenta">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+        <a href="#services" class="magnetic text-sm text-[#9aa4b8] hover:text-white transition-colors">Services</a>
+        <a href="#work" class="magnetic text-sm text-[#9aa4b8] hover:text-white transition-colors">Work</a>
+        <a href="#about" class="magnetic text-sm text-[#9aa4b8] hover:text-white transition-colors">About</a>
+        <a href="#stack" class="magnetic text-sm text-[#9aa4b8] hover:text-white transition-colors">Stack</a>
+        <a href="#contact" class="magnetic text-sm text-[#9aa4b8] hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <div class="hidden lg:flex items-center gap-2 font-mono text-[11px] text-[#9aa4b8] px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="w-[7px] h-[7px] rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(34,197,94,0.85)] animate-pulse"></span>
+          <span id="navBadge">SEUSL · BICT</span>
+        </div>
+        <button id="cvBtn" type="button" class="hidden sm:inline-flex magnetic items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white hover:border-pinkglow transition-colors">
+          <span>CV / Resume</span>
+          <span>↓</span>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden w-9 h-9 rounded-full border border-white/15 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu" aria-expanded="false">
+          <span class="w-4 h-[1.5px] bg-white transition-transform duration-300"></span>
+          <span class="w-4 h-[1.5px] bg-white transition-transform duration-300"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer fixed inset-0 z-[950] bg-obsidian/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-7" aria-hidden="true">
+    <nav class="flex flex-col items-center gap-5">
+      <a href="#services" class="font-display text-3xl font-semibold">Services</a>
+      <a href="#work" class="font-display text-3xl font-semibold">Work</a>
+      <a href="#about" class="font-display text-3xl font-semibold">About</a>
+      <a href="#stack" class="font-display text-3xl font-semibold">Stack</a>
+      <a href="#contact" class="font-display text-3xl font-semibold">Contact</a>
+    </nav>
+    <p class="font-mono text-xs text-[#9aa4b8]">UI/UX &amp; Mobile App Developer · Sri Lanka</p>
+  </div>
+
+  <!-- Fixed Full-Site 192-Frame Animated Background -->
+  <div id="bgStage" class="fixed inset-0 z-0 bg-obsidian pointer-events-none" aria-hidden="true">
+    <canvas id="heroCanvas" class="w-full h-full block"></canvas>
+    <div class="canvas-vignette absolute inset-0"></div>
+    <!-- Interactive Dual-Side Dot Matrix Canvas (Magenta left flank, Cobalt right flank, clear center) -->
+    <canvas id="dotMatrixCanvas" class="absolute inset-0 w-full h-full block opacity-90"></canvas>
+    <!-- Subtle dynamic scrim: 0 at hero so portrait is crystal clear, gently deepens on lower sections so animation stays visible behind glass cards -->
+    <div id="bgScrollScrim" class="absolute inset-0 bg-obsidian/55 opacity-0 transition-opacity duration-300"></div>
+  </div>
+
+  <!-- Floating Live Frame Indicator (visible while scrolling whole site) -->
+  <div class="fixed bottom-4 right-5 z-[900] hidden sm:flex items-center gap-2 font-mono text-[11px] text-[#9aa4b8] px-3 py-1.5 rounded-full bg-[#06070c]/65 border border-white/10 backdrop-blur-md pointer-events-none" aria-hidden="true">
+    <span class="w-1.5 h-1.5 rounded-full bg-pinkglow shadow-[0_0_8px_#ff5ca8]"></span>
+    <span>FRAME</span>
+    <span id="frameCounter" class="text-white">001 / 192</span>
+  </div>
+
+  <main id="top" class="relative z-[3]">
+    <!-- =====================================================
+         HERO: FULL-SCREEN OPENING OVER FIXED ANIMATED PORTRAIT
+         ===================================================== -->
+    <section id="heroTrack" class="relative min-h-screen min-h-[100svh] flex flex-col justify-end" aria-label="Introduction">
+      <div class="w-full flex flex-col md:flex-row items-start md:items-end justify-end md:justify-between gap-6 md:gap-8 px-6 md:px-[clamp(24px,5vw,72px)] pt-32 pb-12 md:pb-16">
+        <div class="max-w-[460px]">
+          <p class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] mb-3.5">
+            <span class="w-6 h-px bg-gradient-to-r from-magenta to-cobalt"></span>
+            <span id="heroRole">UI/UX &amp; Mobile App Developer</span>
+          </p>
+          <h1 class="font-display text-[clamp(3rem,6.8vw,5.8rem)] font-bold leading-[0.96] tracking-[-0.03em] drop-shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
+            <span id="heroFirstName">Sithara</span><br />
+            <span id="heroLastName" class="font-serif italic font-normal gradient-text">Sewwandi</span>
+          </h1>
+        </div>
+
+        <div class="max-w-[400px]">
+          <p id="heroBio" class="text-[15px] text-white/85 leading-relaxed mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
+            BICT (Hons) undergraduate at South Eastern University of Sri Lanka, crafting fluid mobile experiences, human-centered interfaces, and edge-AI products.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#work" class="magnetic inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta via-purple-600 to-cobalt shadow-[0_10px_30px_rgba(236,42,134,0.28)] hover:-translate-y-0.5 transition-all">
+              <span>Explore Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button id="autoplayToggle" type="button" aria-pressed="false" class="magnetic inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-sm font-medium text-white bg-white/[0.06] border border-white/20 backdrop-blur-md hover:bg-white/10 transition-all">
+              <span id="autoplayDot" class="w-2 h-2 rounded-full bg-[#9aa4b8] transition-all"></span>
+              <span id="autoplayLabel">Auto-Play Bg</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <div id="scrollCue" class="flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] pb-7 transition-opacity duration-300" aria-hidden="true">
+        <span>Scroll to animate</span>
+        <div class="w-11 h-[2px] bg-white/15 rounded-full overflow-hidden">
+          <div class="w-4 h-full bg-gradient-to-r from-magenta to-cobalt animate-slide-cue"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         KINETIC MARQUEE
+         ===================================================== -->
+    <section class="relative z-[4] border-y border-white/10 bg-[#080a10]/75 backdrop-blur-md overflow-hidden py-5" aria-label="Core disciplines">
+      <div class="flex w-max">
+        <div class="flex items-center gap-9 font-display text-base md:text-lg font-medium tracking-[0.14em] text-white/80 animate-marquee">
+          <span>FLUTTER &amp; DART</span><span class="text-pinkglow">✦</span>
+          <span>UI/UX DESIGN</span><span class="text-pinkglow">✦</span>
+          <span>NODE.JS &amp; TAILWIND</span><span class="text-pinkglow">✦</span>
+          <span>EDGE AI &amp; TINYML</span><span class="text-pinkglow">✦</span>
+          <span>DESIGN SYSTEMS</span><span class="text-pinkglow">✦</span>
+          <span>MICRO-INTERACTIONS</span><span class="text-pinkglow">✦</span>
+          <span>FLUTTER &amp; DART</span><span class="text-pinkglow">✦</span>
+          <span>UI/UX DESIGN</span><span class="text-pinkglow">✦</span>
+          <span>NODE.JS &amp; TAILWIND</span><span class="text-pinkglow">✦</span>
+          <span>EDGE AI &amp; TINYML</span><span class="text-pinkglow">✦</span>
+          <span>DESIGN SYSTEMS</span><span class="text-pinkglow">✦</span>
+          <span>MICRO-INTERACTIONS</span><span class="text-pinkglow">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SERVICES / FOCUS AREAS (DYNAMICALLY RENDERED)
+         ===================================================== -->
+    <section id="services" class="relative z-[4] pt-20 md:pt-28 pb-8">
+      <div class="w-full max-w-[1220px] mx-auto px-5 md:px-8">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] mb-3">
+              <span class="w-6 h-px bg-gradient-to-r from-magenta to-cobalt"></span>
+              What I Build
+            </p>
+            <h2 class="font-display text-3xl md:text-5xl font-bold tracking-[-0.03em] leading-none">
+              Core <span class="font-serif italic font-normal gradient-text">Expertise</span>
+            </h2>
+          </div>
+        </div>
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SELECTED WORK (DYNAMIC BENTO GRID + 3D TILT + FILTERS)
+         ===================================================== -->
+    <section id="work" class="relative z-[4] py-20 md:py-28">
+      <div class="w-full max-w-[1220px] mx-auto px-5 md:px-8">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] mb-3">
+              <span class="w-6 h-px bg-gradient-to-r from-magenta to-cobalt"></span>
+              Selected Work
+            </p>
+            <h2 class="font-display text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-none">
+              Featured <span class="font-serif italic font-normal gradient-text">Projects</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white/[0.04] border border-white/10" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab magnetic px-4 py-2 rounded-full text-sm text-white bg-white/15 transition-colors" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-tab magnetic px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white transition-colors" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+            <button class="filter-tab magnetic px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white transition-colors" data-filter="uiux" role="tab" aria-selected="false">UI/UX</button>
+            <button class="filter-tab magnetic px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white transition-colors" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button class="filter-tab magnetic px-4 py-2 rounded-full text-sm text-[#9aa4b8] hover:text-white transition-colors" data-filter="iot" role="tab" aria-selected="false">IoT</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- View All / Show Less Toggle (auto-shown when matching projects > 6) -->
+        <div id="projectsToggleWrap" class="hidden mt-10 flex justify-center">
+          <button id="projectsToggleBtn" type="button" class="magnetic inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-medium text-white bg-white/[0.06] border border-white/15 backdrop-blur-md hover:border-pinkglow hover:bg-white/10 transition-all">
+            <span id="projectsToggleLabel">View All Projects</span>
+            <span id="projectsToggleIcon" class="transition-transform duration-300">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT & EDUCATION (DYNAMIC BENTO)
+         ===================================================== -->
+    <section id="about" class="relative z-[4] py-20 md:py-28">
+      <div class="w-full max-w-[1220px] mx-auto px-5 md:px-8">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] mb-3">
+              <span class="w-6 h-px bg-gradient-to-r from-magenta to-cobalt"></span>
+              Background
+            </p>
+            <h2 class="font-display text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-none">
+              Design-led <span class="font-serif italic font-normal gradient-text">engineer</span>
+            </h2>
+          </div>
+          <p id="aboutIntro" class="max-w-md text-[#9aa4b8] text-[15px]">
+            Combining UI/UX craft with full-stack mobile engineering to build accessible, high-performance digital products.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Education -->
+          <div id="educationCard" class="spotlight-card tilt-card reveal lg:col-span-5 rounded-[28px] bg-[#0e1019]/65 border border-white/10 p-7 backdrop-blur-xl"></div>
+
+          <!-- Experience -->
+          <div class="spotlight-card reveal lg:col-span-7 lg:row-span-2 rounded-[28px] bg-[#0e1019]/65 border border-white/10 p-7 backdrop-blur-xl">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-pinkglow mb-4">Experience</span>
+            <ul id="experienceList" class="space-y-6"></ul>
+          </div>
+
+          <!-- Stats -->
+          <div id="statsCard" class="spotlight-card reveal lg:col-span-5 rounded-[28px] bg-[#0e1019]/65 border border-white/10 p-7 backdrop-blur-xl grid grid-cols-3 gap-3 items-center"></div>
+
+          <!-- Certificates -->
+          <div class="spotlight-card reveal lg:col-span-12 rounded-[28px] bg-[#0e1019]/65 border border-white/10 p-7 backdrop-blur-xl">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-pinkglow mb-4">Credentials &amp; Learning</span>
+            <div id="certificatesList" class="flex flex-wrap gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TECH & DESIGN STACK (DYNAMIC)
+         ===================================================== -->
+    <section id="stack" class="relative z-[4] py-20 md:py-28">
+      <div class="w-full max-w-[1220px] mx-auto px-5 md:px-8">
+        <div class="reveal mb-12">
+          <p class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] mb-3">
+            <span class="w-6 h-px bg-gradient-to-r from-magenta to-cobalt"></span>
+            Capabilities
+          </p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-none">
+            Tools &amp; <span class="font-serif italic font-normal gradient-text">Technologies</span>
+          </h2>
+        </div>
+
+        <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CONTACT (LIVE NODE.JS /api/contact)
+         ===================================================== -->
+    <section id="contact" class="relative z-[4] pt-20 pb-12">
+      <div class="w-full max-w-[1220px] mx-auto px-5 md:px-8">
+        <div class="spotlight-card reveal relative rounded-[32px] border border-white/15 bg-gradient-to-br from-[#10121e]/90 to-[#06070e]/95 p-8 md:p-14 overflow-hidden">
+          <div class="absolute -top-32 inset-x-10 h-80 bg-[radial-gradient(circle_at_35%_50%,rgba(236,42,134,0.28),transparent_55%),radial-gradient(circle_at_65%_50%,rgba(59,130,246,0.28),transparent_55%)] blur-[60px] pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative z-[2] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-6">
+              <p class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9aa4b8] mb-3">
+                <span class="w-6 h-px bg-gradient-to-r from-magenta to-cobalt"></span>
+                Get in Touch
+              </p>
+              <h2 class="font-display text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.05] mb-4">
+                Let's build something <span class="font-serif italic font-normal gradient-text">remarkable</span> together.
+              </h2>
+              <p class="text-[#9aa4b8] text-[15px] mb-7 max-w-md">
+                Open to UI/UX design collaborations, Flutter mobile engineering roles, research discussions, and freelance product builds.
+              </p>
+
+              <div class="flex flex-wrap gap-3 mb-7">
+                <button id="copyEmailBtn" data-email="sithara@yourdomain.com" type="button" class="magnetic inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium text-white bg-white/[0.06] border border-white/15 hover:bg-white/10 transition-all">
+                  <span>Copy Email Address</span>
+                </button>
+              </div>
+
+              <div id="socialsRow" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <form id="contactForm" class="lg:col-span-6 space-y-4 bg-white/[0.03] border border-white/10 rounded-2xl p-6 backdrop-blur-md">
+              <div>
+                <label for="contactName" class="block font-mono text-[11px] uppercase tracking-wider text-[#9aa4b8] mb-1.5">Your Name</label>
+                <input id="contactName" name="name" type="text" required placeholder="Alex Perera" class="w-full rounded-xl bg-obsidian/70 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-pinkglow transition-colors" />
+              </div>
+              <div>
+                <label for="contactEmail" class="block font-mono text-[11px] uppercase tracking-wider text-[#9aa4b8] mb-1.5">Email Address</label>
+                <input id="contactEmail" name="email" type="email" required placeholder="alex@example.com" class="w-full rounded-xl bg-obsidian/70 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-pinkglow transition-colors" />
+              </div>
+              <div>
+                <label for="contactMessage" class="block font-mono text-[11px] uppercase tracking-wider text-[#9aa4b8] mb-1.5">Project or Message</label>
+                <textarea id="contactMessage" name="message" rows="4" required placeholder="Tell me about your mobile app or UI/UX idea..." class="w-full rounded-xl bg-obsidian/70 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-pinkglow transition-colors resize-none"></textarea>
+              </div>
+              <button type="submit" id="contactSubmit" class="magnetic w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-medium text-white bg-gradient-to-r from-magenta via-purple-600 to-cobalt shadow-[0_10px_30px_rgba(236,42,134,0.28)] hover:-translate-y-0.5 transition-all">
+                <span>Send Message</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <footer class="flex flex-wrap justify-between gap-3 mt-9 pt-6 border-t border-white/10 font-mono text-xs text-[#647087]">
+          <p>© <span id="currentYear">2026</span> <span id="footerName">B.S. Sithara Sewwandi</span> · BICT (Hons), SEUSL</p>
+          <p id="footerLocation">Gokarella, Kurunegala, Sri Lanka</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Case Study Modal -->
+  <div id="projectModal" class="modal fixed inset-0 z-[1500] grid place-items-center p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="absolute inset-0 bg-obsidian/80 backdrop-blur-md" data-close-modal></div>
+    <div class="modal-panel relative z-[2] w-full max-w-[720px] max-h-[88vh] overflow-y-auto bg-[#0c0e16] border border-white/15 rounded-[28px] p-7 md:p-10 shadow-2xl">
+      <button class="magnetic absolute top-5 right-5 w-9 h-9 rounded-full border border-white/15 grid place-items-center text-sm text-[#9aa4b8] hover:text-white hover:border-pinkglow transition-colors" data-close-modal aria-label="Close case study">✕</button>
+      <div id="modalMeta" class="font-mono text-[11px] uppercase tracking-wider text-pinkglow mb-2.5"></div>
+      <h3 id="modalTitle" class="font-display text-2xl md:text-3xl font-semibold leading-tight mb-3.5 pr-9"></h3>
+      <p id="modalSummary" class="text-sm text-[#9aa4b8] leading-relaxed mb-6"></p>
+
+      <!-- Project Screenshots Gallery (auto-shown when coverImageUrl or gallery[] is provided) -->
+      <div id="modalGalleryWrap" class="hidden mb-6">
+        <h4 class="font-mono text-[11px] uppercase tracking-wider text-[#647087] mb-2.5">Project Screenshots</h4>
+        <div id="modalGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="mb-5">
+        <h4 class="font-mono text-[11px] uppercase tracking-wider text-[#647087] mb-2.5">Key Highlights</h4>
+        <ul id="modalHighlights" class="list-disc pl-5 space-y-2 text-sm text-white/90"></ul>
+      </div>
+      <div class="mb-6">
+        <h4 class="font-mono text-[11px] uppercase tracking-wider text-[#647087] mb-2.5">Technology &amp; Craft</h4>
+        <div id="modalStack" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="modalFooter" class="flex flex-wrap items-center gap-3 pt-3 border-t border-white/10"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 z-[2500] px-5 py-3 rounded-full bg-[#0f121c]/95 border border-pinkglow font-mono text-xs text-white" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
