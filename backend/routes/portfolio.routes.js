@@ -4,8 +4,28 @@ import {
   getProjectBySlug,
   saveContactMessage
 } from '../services/content.service.js';
+import { isSupabaseConfigured, supabasePublic } from '../supabase/client.js';
 
 const router = Router();
+
+// GET /api/keep-alive — Lightweight DB ping to prevent Supabase 7-day inactivity pause
+router.get('/keep-alive', async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const checkedAt = new Date().toISOString();
+
+  if (!isSupabaseConfigured()) {
+    return res.json({ ok: true, supabase: 'not_configured', checkedAt });
+  }
+
+  try {
+    const { error } = await supabasePublic.from('profile').select('id').limit(1);
+    if (error) throw error;
+    return res.json({ ok: true, supabase: 'alive', checkedAt });
+  } catch (err) {
+    console.error('[Keep-Alive] Supabase ping failed:', err);
+    return res.status(500).json({ ok: false, supabase: 'error', error: err.message, checkedAt });
+  }
+});
 
 // GET /api/portfolio — Full dynamic portfolio payload (Profile, Projects, Skills, Experience, Education, Socials)
 router.get('/portfolio', async (_req, res) => {

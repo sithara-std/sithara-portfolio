@@ -2,6 +2,12 @@
   "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "frontend/public",
+  "crons": [
+    {
+      "path": "/api/keep-alive",
+      "schedule": "0 8 * * 1,4"
+    }
+  ],
   "headers": [
     {
       "source": "/frames/(.*)",
